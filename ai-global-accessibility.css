@@ -1,0 +1,4 @@
+/* Keep AYON AI reachable from every FieldForce Hub screen. Several reference
+   layouts hide floating controls to protect their canvas; this one is the
+   app-wide assistant entry point requested for all pages. */
+body:has(.app) #orb.aiOrb{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}

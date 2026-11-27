@@ -10,10 +10,10 @@ begin perform ffh_catalogue_bulk_save('[{"id":"qa-denied","name":"QA","category"
 perform set_config('request.jwt.claim.sub',owner_uid::text,true);
 r:=ffh_learning('state');
 if not (r->>'owner')::boolean or not exists(select 1 from jsonb_array_elements(r->'questions') q where q->>'id'=qid and q->>'requester_name' is not null) then raise exception 'Owner inbox/name missing';end if;
-select jsonb_array_length(payload->'qaPairs') into n from ffh_shared_content where content_key='ai_knowledge';
+select count(*) into n from ffh_ai_knowledge;
 perform ffh_learning('answer',jsonb_build_object('id',qid,'answer','QA approved'));
 perform ffh_learning('answer',jsonb_build_object('id',qid,'answer','QA approved updated'));
-if (select jsonb_array_length(payload->'qaPairs') from ffh_shared_content where content_key='ai_knowledge')<>n+1 then raise exception 'Bank increment/idempotency failed';end if;
+if (select count(*) from ffh_ai_knowledge)<>n+1 then raise exception 'Bank increment/idempotency failed';end if;
 perform set_config('request.jwt.claim.sub',sr_uid::text,true);
 r:=ffh_learning('ask','{"question":"QA rollback learning October six unique"}');
 if r->>'answer'<>'QA approved updated' then raise exception 'Saved answer missing';end if;
