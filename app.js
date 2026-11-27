@@ -1553,8 +1553,11 @@ async function ffhRestoreSession(){
  let mode=account.can_manage&&(old?.mode==='MANAGER'||!old||!account.can_sell)?'MANAGER':'SR';
  if(mode==='SR'&&!account.can_sell){await FFH_SUPABASE.auth.signOut({scope:'local'});localStorage.removeItem('ffh_session');user=null;login();return}
  user=ffhUser(account,mode);view=mode==='MANAGER'?'ALL':user.id;ffhSelectedZone=user.id==='M21954'?user.zone||'ALL':user.accessAll?'ALL':user.can_manage?user.zone||'ALL':'ALL';localStorage.setItem('ffh_session',JSON.stringify(user));
- await Promise.allSettled([ffhLoadStaff(),ffhLoadCpoShared(),ffhLoadIncentiveCover(),ffhLoadAiShared(),ffhRefreshOwnProfile(),ffhLoadTasksCloud(),ffhLoadInbox(),ffhLoadSalesCloud(),ffEarnings.refresh(),globalThis.ffDaily?.refresh()]);
- await ffDuty.init();ffhStartCloudNotices();ffhRestoreLastPage();
+ const startupRefresh=Promise.allSettled([ffhLoadStaff(),ffhLoadCpoShared(),ffhLoadIncentiveCover(),ffhLoadAiShared(),ffhRefreshOwnProfile(),ffhLoadTasksCloud(),ffhLoadInbox(),ffhLoadSalesCloud(),ffEarnings.refresh(),globalThis.ffDaily?.refresh()]);
+ ffhStartCloudNotices();
+ ffhRestoreLastPage();
+ ffDuty.init().catch(error=>console.warn('Duty data will refresh when online:',error));
+ startupRefresh.then(()=>{updateNotifyBadges();updateTaskBadges();if(currentPage==='home')home(true);else ffhRefreshHomeStatuses();});
  }});}catch(e){console.warn('Session reconnect pending:',e);unavailable()}finally{ffhRestoringSession=false}
 }
 window.addEventListener('online',()=>{if(q('#ffSessionRetry'))ffhRestoreSession()});
