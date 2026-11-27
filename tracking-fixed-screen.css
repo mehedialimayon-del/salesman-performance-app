@@ -77,6 +77,10 @@
     line-height: 1.2 !important;
   }
 
+  html body #app .app:has(.ffTrackingScreen) .ffScopeIdentity {
+    display: none !important;
+  }
+
   html body #app .app:has(.ffTrackingScreen) .ffAttendanceIdentity {
     min-height: 40px !important;
     padding: 3px 5px !important;
