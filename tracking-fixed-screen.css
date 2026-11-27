@@ -1,0 +1,315 @@
+/* Compact portrait SR Tracking into the space between the app chrome. */
+@media (max-width: 600px) and (orientation: portrait) {
+  html:has(#app .ffTrackingScreen),
+  body:has(#app .ffTrackingScreen),
+  #app:has(.ffTrackingScreen) {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) > .top,
+  html body #app .app:has(.ffTrackingScreen) > .ffAppAnnouncements {
+    flex: none !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) > main.wrap {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 0 calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 4px 6px 0 !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingScreen {
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    flex: 1 1 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    gap: 4px !important;
+    overflow: hidden !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingScreen > .ffDutyHeading {
+    min-height: 34px !important;
+    padding: 4px 9px !important;
+    margin: 0 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingScreen > .ffDutyHeading h1 {
+    font-size: 20px !important;
+    line-height: 1 !important;
+    padding: 3px 0 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingCard {
+    display: grid !important;
+    grid-template-rows: auto auto auto auto minmax(96px, 1fr) auto auto auto auto auto auto !important;
+    flex: 1 1 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    gap: 3px !important;
+    margin: 0 !important;
+    padding: 5px !important;
+    overflow: hidden !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingIntro {
+    margin: 0 !important;
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffAttendanceIdentity {
+    min-height: 40px !important;
+    padding: 3px 5px !important;
+    gap: 5px !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffAttendancePortrait {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffAttendanceIdentity h2 {
+    font-size: 12px !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffAttendanceIdentity p,
+  html body #app .app:has(.ffTrackingScreen) .ffAttendanceIdentity time {
+    font-size: 8px !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffRefTrackingFields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 28px !important;
+    gap: 4px !important;
+    margin: 0 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffRefTrackingFields label {
+    gap: 1px !important;
+    font-size: 8px !important;
+    line-height: 1.1 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffRefTrackingFields :is(select, input, button) {
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 3px 4px !important;
+    font-size: 9px !important;
+    margin: 0 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) #ffTrackSummary {
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) #ffTrackSummary .ffRefMetric {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    height: 100% !important;
+    padding: 2px 1px !important;
+    border-radius: 9px !important;
+    font-size: 8px !important;
+    line-height: 1.05 !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) #ffTrackSummary .ffRefMetric i {
+    font-size: 11px !important;
+    line-height: 1 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) #ffTrackSummary .ffRefMetric strong {
+    font-size: 15px !important;
+    line-height: 1 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingSplit {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    gap: 4px !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) #ffDutyMap {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffRefTrackRoster {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    padding: 3px !important;
+    overflow: hidden !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackRosterHead h2 {
+    font-size: 8px !important;
+    margin: 2px 0 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackRosterHead button {
+    min-height: 22px !important;
+    padding: 2px 4px !important;
+    font-size: 7px !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) #ffTrackRoster {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 2px 0 0 !important;
+    padding: 0 !important;
+    gap: 2px !important;
+    overflow-y: auto !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) #ffTrackRoster .ffTrackPerson {
+    grid-template-columns: 22px minmax(0, 1fr) auto !important;
+    min-height: 25px !important;
+    gap: 2px !important;
+    padding: 2px !important;
+    font-size: 8px !important;
+    line-height: 1.05 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) #ffTrackRoster .ffTrackPerson > :last-child {
+    display: none !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) #ffDutyStatus {
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 2px 4px !important;
+    font-size: 8px !important;
+    line-height: 1.15 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingPrimary,
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingSecondary {
+    display: grid !important;
+    gap: 3px !important;
+    margin: 0 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingPrimary {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingSecondary {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffDutyTiles button {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+    min-height: 37px !important;
+    height: 100% !important;
+    padding: 2px !important;
+    border-radius: 8px !important;
+    font-size: 7px !important;
+    line-height: 1.05 !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffDutyTiles button i {
+    font-size: 13px !important;
+    line-height: 1 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffMapActions {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 2px !important;
+    margin: 0 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffMapActions button {
+    min-height: 28px !important;
+    height: 28px !important;
+    margin: 0 !important;
+    padding: 3px !important;
+    font-size: 9px !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingAccess {
+    position: fixed !important;
+    z-index: 24 !important;
+    left: 7px !important;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
+    width: 32px !important;
+    max-height: 65dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: auto !important;
+    background: #080706 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingAccess > summary {
+    display: grid !important;
+    place-items: center !important;
+    width: 30px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingAccess > summary::before {
+    content: '⚙';
+    color: #ff9b2f;
+    font-size: 15px;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingAccess[open] {
+    width: min(290px, calc(100vw - 14px)) !important;
+    padding: 6px !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingAccess[open] > summary {
+    width: 100% !important;
+    height: auto !important;
+    font-size: 10px !important;
+  }
+
+  html body #app .app:has(.ffTrackingScreen) .ffTrackingAccess[open] > summary::before {
+    content: none;
+  }
+}
