@@ -1,0 +1,822 @@
+/* Palette and orange table header shared with the SOA dashboard. */
+:root {
+  --ff-gloss-red:#ff2929;
+  --ff-gloss-red-top:#4c0606;
+  --ff-gloss-red-base:#130000;
+  --ff-gloss-blue:#00bfff;
+  --ff-gloss-blue-top:#003151;
+  --ff-gloss-blue-base:#000b1b;
+  --ff-gloss-green:#00ef57;
+  --ff-gloss-green-top:#00472b;
+  --ff-gloss-green-base:#00140b;
+  --ff-gloss-purple:#ff45f5;
+  --ff-gloss-purple-top:#501054;
+  --ff-gloss-purple-base:#17001d;
+  --ff-gloss-gold:#ffc526;
+  --ff-gloss-gold-top:#4b3300;
+  --ff-gloss-gold-base:#1c1200;
+  --ff-gloss-table-head:linear-gradient(#ff9b00,#e64a00);
+  --ff-gloss-active:linear-gradient(#ffbc2a,#ff7900 48%,#bd3a00);
+  --ff-gloss-panel:linear-gradient(180deg,#190b03,#030303 3rem);
+  --ff-gloss-panel-shadow:inset 0 0 .5em #ff8c2638,0 0 .34em #ff92254d;
+}
+
+#app {
+  --ff-gloss-edge:#ff9c2e;
+  --ff-gloss-top:#321302;
+  --ff-gloss-base:#080402;
+}
+#app :is([data-color="green"],[data-status="Done"],[data-status="Active"],.ffTaskArtMetric[aria-label="Completed"],[data-task-export="pdf"],.ffDashboardFinish>.refKpis>.refKpi:nth-child(1)) {
+  --ff-gloss-edge:var(--ff-gloss-green);
+  --ff-gloss-top:var(--ff-gloss-green-top);
+  --ff-gloss-base:var(--ff-gloss-green-base);
+}
+#app :is([data-color="blue"],[data-status="In Progress"],.ffTaskArtMetric[aria-label="Total Tasks"],[data-task-export="xlsx"],[data-task-proof]) {
+  --ff-gloss-edge:var(--ff-gloss-blue);
+  --ff-gloss-top:var(--ff-gloss-blue-top);
+  --ff-gloss-base:var(--ff-gloss-blue-base);
+}
+#app :is([data-color="gold"],.ffTaskArtMetric[aria-label="In Progress"],.ffDashboardFinish>.refKpis>.refKpi:nth-child(2)) {
+  --ff-gloss-edge:var(--ff-gloss-gold);
+  --ff-gloss-top:var(--ff-gloss-gold-top);
+  --ff-gloss-base:var(--ff-gloss-gold-base);
+}
+#app :is([data-color="red"],[data-status="Overdue"],[data-status="Rejected"],[data-status="Issue"],.ffTaskArtMetric[aria-label="Overdue"],.ffDashboardFinish>.refKpis>.refKpi:nth-child(3)) {
+  --ff-gloss-edge:var(--ff-gloss-red);
+  --ff-gloss-top:var(--ff-gloss-red-top);
+  --ff-gloss-base:var(--ff-gloss-red-base);
+}
+#app :is([data-color="purple"],[data-task-comment],.ffDashboardFinish>.refKpis>.refKpi:nth-child(4)) {
+  --ff-gloss-edge:var(--ff-gloss-purple);
+  --ff-gloss-top:var(--ff-gloss-purple-top);
+  --ff-gloss-base:var(--ff-gloss-purple-base);
+}
+#app [data-task-open] {
+  --ff-gloss-edge:#47e7ea;
+  --ff-gloss-top:#003337;
+  --ff-gloss-base:#001416;
+}
+
+html body #app .app main.wrap :is(.ffRefButton,.ffRefMetric,.ffDashboardFinish>.refKpis>.refKpi),
+html body #app .app main.wrap .ffTaskArtwork .ffTaskArtSlot:is(.ffTaskArtMetric,.ffTaskArtTap),
+html body #app .app main.wrap :is(.ffRefStatus,.ffTaskArtBadge) {
+  background:linear-gradient(to bottom,#ffffff30,transparent 21%,transparent 79%,#ffffff15),linear-gradient(var(--ff-gloss-top),var(--ff-gloss-base))!important;
+  border:1px solid var(--ff-gloss-edge)!important;
+  box-shadow:inset 0 1px 2px #fff1,inset 0 0 .58em var(--ff-gloss-edge),0 0 .34em var(--ff-gloss-edge)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:0 1px 2px #000;
+}
+html body #app .app main.wrap :is(.ffRefMetric,.ffRefButton)>i {
+  color:var(--ff-gloss-edge)!important;
+  -webkit-text-fill-color:var(--ff-gloss-edge)!important;
+}
+html body #app .app main.wrap :is(.ffRefMetric,.ffRefButton,.ffDashboardFinish>.refKpis>.refKpi) :is(span,strong,small) {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body #app .app main.wrap .ffRefButton:is([aria-pressed="true"],#ffOutletJumpList),
+html body #app .app main.wrap .ffTaskArtwork .ffTaskArtSlot.ffTaskArtTap:is([data-task-assign],[data-task-history],[aria-pressed="true"]) {
+  background:var(--ff-gloss-active)!important;
+  border-color:#ffe68f!important;
+  box-shadow:inset 0 0 .65em #fff29a,0 0 .45em #ff9800!important;
+}
+html body #app .app main.wrap .ffRefButton:is([aria-pressed="true"],#ffOutletJumpList)>i {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body #app .app main.wrap :is(.ffRefPanel,.ffTaskArtFrame,.ffIncRow) {
+  background:var(--ff-gloss-panel)!important;
+  border:1px solid #f69330!important;
+  box-shadow:var(--ff-gloss-panel-shadow)!important;
+}
+html body #app .app main.wrap :is(.ffRefPanel,.ffReportGroup,.ffRefOutletViewport,.ffTrackingCard) thead :is(th,td),
+html body #app .app main.wrap .ffTaskArtwork .ffTaskArtTableHead {
+  background:var(--ff-gloss-table-head)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-weight:800;
+  text-shadow:0 1px 2px #572000;
+  box-shadow:inset 0 1px #ffd17b;
+}
+html body #app .app main.wrap :is(.ffRefPanel,.ffReportGroup,.ffRefOutletViewport,.ffTrackingCard) tbody tr:nth-child(odd)>td {
+  background:linear-gradient(90deg,#251407,#080603)!important;
+}
+html body #app .app main.wrap :is(.ffRefPanel,.ffReportGroup,.ffRefOutletViewport,.ffTrackingCard) tbody tr:nth-child(even)>td {
+  background:linear-gradient(90deg,#10201f,#050908)!important;
+}
+html body #app .app main.wrap :is(.ffRefPanel,.ffReportGroup,.ffRefOutletViewport,.ffTrackingCard) tbody tr:is([aria-selected="true"],:has([aria-pressed="true"]))>td {
+  background:linear-gradient(90deg,#512b08,#170c03)!important;
+}
+html body #app .app main.wrap :is(.ffRefPanel,.ffReportGroup,.ffRefOutletViewport,.ffTrackingCard) tbody td {
+  color:#fff!important;
+  border-bottom:1px solid #f59b414d!important;
+}
+html body #app .app main.wrap .ffRefFields {
+  gap:.3em .6em;
+  padding:.38em .55em;
+}
+html body #app .app main.wrap .ffRefFields :is(input,select,button) {
+  min-height:28px;
+}
+#app .ffTaskArtFrame {
+  pointer-events:none;
+  border-radius:2cqw;
+}
+#app .ffTaskArtwork>.ffTaskArtHeading {pointer-events:none;}
+html body #app .app main.wrap .ffTaskArtwork .ffTaskArtHeading:first-of-type {
+  font-size:clamp(16px,min(5.5cqw,3.65dvh),40px)!important;
+  line-height:1;
+}
+html body #app .app main.wrap .ffTaskArtwork .ffTaskArtHeading span {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body #app .app main.wrap .ffTaskArtwork .ffTaskArtTap:not([data-task-expand]) {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.38em;
+  font-size:clamp(8px,min(2.65cqw,1.7dvh),16px)!important;
+  line-height:1.08!important;
+  white-space:normal;
+  overflow:hidden;
+}
+html body #app .app main.wrap .ffTaskArtwork .ffTaskArtTap[data-task-category] {
+  flex-direction:column;
+  font-size:clamp(8px,min(2.45cqw,1.52dvh),14px)!important;
+  gap:.12em;
+}
+#app .ffTaskArtTap[data-task-category]::before,
+#app .ffTaskArtMetric::after,
+#app .ffTaskArtTap:is([data-task-assign],[data-task-status],[data-task-proof],[data-task-history],[data-task-open],[data-task-comment],[data-task-export])::before {
+  content:var(--ff-task-icon,"");
+  line-height:1;
+  color:var(--ff-gloss-edge);
+  -webkit-text-fill-color:var(--ff-gloss-edge);
+  font-size:1.25em;
+}
+#app .ffTaskArtMetric::after {order:-1;font-size:.88em;}
+#app .ffTaskArtMetric[aria-label="Total Tasks"] {--ff-task-icon:"▣";}
+#app .ffTaskArtMetric[aria-label="Completed"] {--ff-task-icon:"✔";}
+#app .ffTaskArtMetric[aria-label="In Progress"] {--ff-task-icon:"⟳";}
+#app .ffTaskArtMetric[aria-label="Overdue"] {--ff-task-icon:"⚠";}
+#app [data-task-category="0"] {--ff-task-icon:"▤";}
+#app [data-task-category="1"] {--ff-task-icon:"⚑";}
+#app [data-task-category="2"] {--ff-task-icon:"▣";}
+#app [data-task-category="3"] {--ff-task-icon:"▥";}
+#app [data-task-category="4"] {--ff-task-icon:"⚠";}
+#app [data-task-category="5"] {--ff-task-icon:"⌖";}
+#app [data-task-category="6"] {--ff-task-icon:"⋯";}
+#app [data-task-assign] {--ff-task-icon:"+";}
+#app [data-task-status] {--ff-task-icon:"✎";}
+#app [data-task-proof] {--ff-task-icon:"▧";}
+#app [data-task-comment] {--ff-task-icon:"▤";}
+#app [data-task-open] {--ff-task-icon:"▣";}
+#app [data-task-history] {--ff-task-icon:"⟲";}
+#app [data-task-export] {--ff-task-icon:"↓";}
+#app .ffTaskArtwork .ffTaskArtRows {background:#050504;border-color:#f79c4466;}
+#app .ffTaskArtwork .ffTaskArtRow:nth-child(odd) {background:linear-gradient(90deg,#341a08,#080503);}
+#app .ffTaskArtwork .ffTaskArtRow:nth-child(even) {background:linear-gradient(90deg,#0e2d2c,#040807);}
+#app .ffTaskArtwork .ffTaskArtRow[aria-selected="true"] {background:linear-gradient(90deg,#57310c,#170c03);}
+#app .ffTaskArtBadge {border-radius:2em;}
+#app .ffTaskArtwork .ffTaskArtTap:disabled {opacity:.5!important;}
+
+#app .ffDashboardFinish>.ffDashboardActions {margin:.45rem 0;}
+html body #app .app main.wrap .ffTaskArtwork #ffRefTaskDetailsBody [data-task-proof]:last-child {
+  flex-direction:column;
+  background:#050505!important;
+  border:1px dashed #fff!important;
+  box-shadow:none!important;
+}
+#app .ffTaskArtwork #ffRefTaskDetailsBody [data-task-proof]:last-child::before {
+  content:"+";
+  font-size:2em;
+  color:#fff;
+  -webkit-text-fill-color:#fff;
+}
+html body #app .app main.wrap .ffIncentiveArtwork button.ffIncRow {
+  background:var(--ff-gloss-panel)!important;
+  border-color:#f69330!important;
+  box-shadow:var(--ff-gloss-panel-shadow)!important;
+}
+html body #app .app main.wrap .ffIncentiveArtwork button.ffIncRow:nth-child(even) {
+  background:linear-gradient(180deg,#15212a,#050709)!important;
+}
+html body #app .app main.wrap .ffIncentiveArtwork .ffIncFigures small {
+  background:linear-gradient(#0a2811,#020a03);
+  border-color:var(--ff-gloss-green);
+  box-shadow:inset 0 0 .4em #00ef5747;
+}
+
+html body #app .app main.wrap .ffTaskArtwork .ffTaskArtSlot.ffTaskArtMetric[aria-label] {
+  font-size:clamp(12px,min(4.6cqw,2.55dvh),26px)!important;
+  gap:.05em;
+}
+#app .ffTaskArtwork .ffTaskArtMetric::before,
+#app .ffTaskArtwork .ffTaskArtMetric::after {
+  font-size:clamp(8px,min(2.65cqw,1.6dvh),15px);
+}
+html body #app .app main.wrap .ffTaskArtwork .ffTaskArtTap :is(.ffGlowButtonLabel,.ffGlowButtonLabel span) {
+  color:inherit!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+html body #app .app main.wrap .ffTaskArtwork [data-task-expand] .ffGlowButtonLabel {
+  display:none!important;
+}
+html body #app .app main.wrap .ffTaskArtwork .ffTaskArtSlot[data-task-expand] {
+  display:grid;
+  place-items:center;
+  font-size:0!important;
+}
+html body #app .app main.wrap .ffTaskArtwork #ffRefTaskDetailsBody .ffTaskArtTap:not(:last-child) {
+  font-size:clamp(7px,min(2.12cqw,1.43dvh),13px)!important;
+  white-space:nowrap;
+}
+html body #app .app main.wrap .ffTaskArtwork .ffTaskArtRow button[data-task-row] {
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html body #app .app main.wrap .ffTaskArtwork .ffTaskArtSlot.ffTaskArtTap {
+  min-width:0;
+  padding:0 .35em!important;
+  border-radius:1.45cqw!important;
+}
+
+/* Use the same surfaces on ordinary module pages and their drill-downs. */
+html body #app .app main.wrap:not(:has(.ffTaskArtwork)) > .head.ffNoScreenBack h1 {
+  font-weight:850;
+  line-height:1.12;
+  overflow-wrap:anywhere;
+}
+html body #app .app main.wrap:not(:has(.ffTaskArtwork)) > .head.ffNoScreenBack h1 .ffHeadingAccent {
+  color:#ff871c!important;
+  -webkit-text-fill-color:#ff871c!important;
+}
+html body #app .app main.wrap:not(:has(.ffTaskArtwork)) > .head.ffNoScreenBack h1 .ffHeadingRest {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body #app .app main.wrap:has(> .head.ffNoScreenBack):not(:has(.ffTaskArtwork))
+  :is(.card,.ffContactCard,.ffOfficeCard,.ffCampaignControls,.ffReferenceCampaign,.ffProposalCategoryPanel,.ffSkuDetailPanel,.ffAccessRow,.ffChatContactCard,.ffTrackingStatus),
+html body :is(.ffTaskArtDialog,.ffTaskModalBody,.ffInsetDialog,.ffPremiumModal) .ffTaskAssignAttachment {
+  background:var(--ff-gloss-panel)!important;
+  border:1px solid #f69330!important;
+  box-shadow:var(--ff-gloss-panel-shadow)!important;
+}
+html body #app .app main.wrap:has(> .head.ffNoScreenBack):not(:has(.ffTaskArtwork))
+  :is(.refKpi.greenPanel,.refKpi.orangePanel,.refKpi.bluePanel,.refKpi.redPanel,.refKpi.purplePanel,.ffSyncStat,#ffApprovalMetrics>button,.ffAttendanceMetrics>*) {
+  background:linear-gradient(#ffffff28,transparent 25%,transparent 80%,#ffffff13),
+    linear-gradient(var(--ff-gloss-top),var(--ff-gloss-base))!important;
+  border:1px solid var(--ff-gloss-edge)!important;
+  box-shadow:inset 0 0 .55em var(--ff-gloss-edge),0 0 .25em var(--ff-gloss-edge)!important;
+  color:#fff!important;
+}
+#app :is(.greenPanel,.ffSyncStat.synced,#ffApprovalMetrics>:nth-child(3),.ffAttendanceMetrics>:nth-child(1)) {
+  --ff-gloss-edge:var(--ff-gloss-green);
+  --ff-gloss-top:var(--ff-gloss-green-top);
+  --ff-gloss-base:var(--ff-gloss-green-base);
+}
+#app :is(.bluePanel,#ffApprovalMetrics>:nth-child(1)) {
+  --ff-gloss-edge:var(--ff-gloss-blue);
+  --ff-gloss-top:var(--ff-gloss-blue-top);
+  --ff-gloss-base:var(--ff-gloss-blue-base);
+}
+#app :is(.orangePanel,.ffSyncStat.pending,#ffApprovalMetrics>:nth-child(2),.ffAttendanceMetrics>:nth-child(2)) {
+  --ff-gloss-edge:var(--ff-gloss-gold);
+  --ff-gloss-top:var(--ff-gloss-gold-top);
+  --ff-gloss-base:var(--ff-gloss-gold-base);
+}
+#app :is(.redPanel,.ffSyncStat.failed,#ffApprovalMetrics>:nth-child(4),.ffAttendanceMetrics>:nth-child(3)) {
+  --ff-gloss-edge:var(--ff-gloss-red);
+  --ff-gloss-top:var(--ff-gloss-red-top);
+  --ff-gloss-base:var(--ff-gloss-red-base);
+}
+#app :is(.purplePanel,.ffAttendanceMetrics>:nth-child(4)) {
+  --ff-gloss-edge:var(--ff-gloss-purple);
+  --ff-gloss-top:var(--ff-gloss-purple-top);
+  --ff-gloss-base:var(--ff-gloss-purple-base);
+}
+
+html body #app .app main.wrap:has(> .head.ffNoScreenBack) table thead :is(th,td) {
+  background:var(--ff-gloss-table-head)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  box-shadow:inset 0 1px #ffd17b;
+}
+html body #app .app main.wrap:has(> .head.ffNoScreenBack) table tbody tr:nth-child(odd) {
+  background:linear-gradient(90deg,#251407,#080603);
+}
+html body #app .app main.wrap:has(> .head.ffNoScreenBack) table tbody tr:nth-child(even) {
+  background:linear-gradient(90deg,#10201f,#050908);
+}
+html body #app .app main.wrap:has(> .head.ffNoScreenBack)
+  :is(.ffDashboardTabs,.ffRefRouteTabs,.ffCampaignControls,.ffContactToolbar,.ffManagerControlGrid,.ffProposalCategoryPanel,.ffApprovalControls,.ffAttendanceActions,.ffRefTrackActions)
+  button:not(.ffRefButton,.ffRefMetric,[role="switch"]) {
+  background:linear-gradient(#291307,#060504 75%,#100703)!important;
+  border-color:#ff9c2e!important;
+  box-shadow:inset 0 0 .45em #ff85294d,0 0 .25em #ff922566!important;
+}
+html body #app .app main.wrap:has(> .head.ffNoScreenBack)
+  :is(.ffDashboardTabs,.ffRefRouteTabs,.ffCampaignControls,.ffContactToolbar,.ffManagerControlGrid,.ffProposalCategoryPanel,.ffApprovalControls)
+  button:is(.on,.primary,[aria-pressed="true"],[aria-selected="true"]) {
+  background:var(--ff-gloss-active)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border-color:#ffe68f!important;
+  box-shadow:inset 0 0 .55em #fff29a,0 0 .34em #ff9800!important;
+}
+#app .ffTaskAssignAttachment {
+  border-radius:.8rem;
+  padding:.6rem;
+  margin:.45rem 0;
+  min-width:0;
+}
+#app .ffTaskAssignAttachment input {max-width:100%;}
+#app .ffTaskAssignAttachment [role="status"]:empty {display:none;}
+#app .ffTaskArtDescription [data-assignment-download] {
+  padding:.2em .45em!important;
+  background:#291307!important;
+  border:1px solid #ff9c2e!important;
+  border-radius:6px!important;
+  text-align:left;
+}
+#app .ffTaskArtDescription [data-assignment-feedback] {
+  display:block;
+  margin-top:.25em;
+  color:#ffbe82;
+}
+
+#app main .ffScopeIdentity {
+  display:flex;
+  grid-column:1/-1;
+  align-items:center;
+  gap:.5rem;
+  min-width:0;
+  padding:.3rem .42rem;
+  border-bottom:1px solid #ff932953;
+  text-align:left;
+}
+#app main .ffScopeIdentity strong,#app main .ffScopeIdentity small {
+  display:block;
+  color:#fff;
+  font-size:clamp(10px,2.8vw,14px);
+  overflow-wrap:anywhere;
+}
+#app main .ffScopeIdentity small {color:#ffc887;font-size:.87em;}
+#app main .ffScopeIdentityPhoto {
+  position:relative;
+  flex:0 0 clamp(29px,8vw,40px);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border:1px solid #ffac42;
+  border-radius:50%;
+  color:#ffc887;
+  background:#221006;
+}
+#app main .ffScopeIdentityPhoto img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+#app .ffTaskArtwork #ffTaskArtAssignee img {
+  flex:0 0 auto;
+  width:auto;
+  height:86%;
+  aspect-ratio:1;
+  margin-right:.35em;
+  border-radius:50%;
+  border:1px solid #ffaa47;
+}
+#app .ffRefRouteTabs button i {display:block;margin-bottom:.18em;font-size:1.35em;line-height:1;}
+#app .ffRefRoute .ffRefRouteTabs button {min-width:0;white-space:normal;overflow-wrap:normal;}
+#app .ffRouteAssignedTable {width:100%;table-layout:fixed;font:inherit;border-spacing:0;}
+#app .ffRouteAssignedTable :is(th,td) {padding:.32em;overflow-wrap:anywhere;text-align:left;}
+#app .ffRouteAssignedTable th {position:sticky;top:0;z-index:1;}
+html body #app .app main.wrap .ffRouteAssignedTable button[data-finding] {
+  display:block;
+  width:100%;
+  height:auto;
+  min-height:0;
+  text-align:left;
+  padding:.25em .1em!important;
+  margin:0;
+  border:0!important;
+  box-shadow:none!important;
+  background:none!important;
+}
+@media (max-width:420px) {
+  #app .ffRefRoute {gap:.45em;}
+  #app .ffRefRouteTabs button {padding-inline:.24em;}
+  #app .ffRefRouteActions .ffRefButton {font-size:clamp(9px,2.8vw,12px);padding:.32em .2em;}
+}
+
+.ffTaskArtworkPicker .ffPickerOption:nth-of-type(odd) {--ff-picker-edge:#00bfff;--ff-picker-fill:#062236;}
+.ffTaskArtworkPicker .ffPickerOption:nth-of-type(even) {--ff-picker-edge:#ff9c2e;--ff-picker-fill:#321302;}
+html body .ffTaskArtworkPicker .ffPickerRows .ffPickerOption {
+  background:linear-gradient(#ffffff12,transparent 28%),linear-gradient(var(--ff-picker-fill),#080504 85%)!important;
+  border-color:var(--ff-picker-edge)!important;
+  box-shadow:inset 0 0 .55em var(--ff-picker-fill),0 0 .27em var(--ff-picker-edge)!important;
+}
+html body .ffTaskArtworkPicker .ffPickerRows .ffPickerOption:is(.selected,[aria-pressed="true"]) {
+  border-color:#fff2a1!important;
+  outline:1px solid #fff2a1;
+  outline-offset:-3px;
+}
+html body #app .app main #ffTrackSummary {
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:clamp(3px,1vw,8px);
+}
+#app #ffTrackSummary .ffRefMetric {min-height:5em;min-width:0;padding:.35em .2em;font-size:clamp(9px,2.6vw,14px);}
+#app #ffTrackSummary .ffRefMetric[aria-pressed="true"] {outline:1px solid #fff;outline-offset:-3px;}
+#app .ffTrackingStatus {
+  padding:.2em .45em;
+  border:1px solid currentColor;
+  border-radius:99px;
+  background:#050505;
+  text-align:center;
+  box-shadow:inset 0 0 .36em #fff2;
+}
+#app .ffRefTrackRoster .ffTrackingStatus[data-tone="blue"] {color:#63d3ff;}
+#app .ffRefTrackRoster .ffTrackingStatus[data-tone="purple"] {color:#ee91f5;}
+html body #app .app main .ffMessenger :is(.ffChatHeader,.ffChatSearchBar,#ffChatTitle,.ffChatComposer) {
+  background:var(--ff-gloss-panel)!important;
+  border:1px solid #e58932!important;
+  box-shadow:var(--ff-gloss-panel-shadow)!important;
+  border-radius:.85rem;
+}
+html body #app .app main .ffMessenger .ffChatSearchBar {padding:.35rem;}
+html body #app .app main .ffMessenger #ffChatContacts .ffConversationRow {
+  margin:0 0 .32rem;
+  padding:.48rem .5rem!important;
+  min-height:3.85rem;
+  border:1px solid #a05726!important;
+  border-radius:.7rem!important;
+  color:#fff!important;
+  background:linear-gradient(110deg,#201108,#050504 66%,#120903)!important;
+  box-shadow:inset 0 0 .5rem #f8842929!important;
+}
+html body #app .app main .ffMessenger #ffChatContacts .ffConversationRow.ffConversationUnread {
+  border-color:#ffa641!important;
+  box-shadow:inset 0 0 .5rem #f8842966!important;
+}
+#app .ffMessenger .ffConversationAvatar {border:1px solid #ffc36e;}
+#app .ffMessenger .ffChatComposer {padding:.4rem;}
+
+/* Approval Inbox uses the same SOA glow palette at phone and desktop sizes. */
+html body #app .app:has(.ffApprovalScreen) main.wrap {
+  display:block!important;height:auto!important;min-height:0;overflow:auto!important;
+}
+#app main:has(>.ffApprovalScreen)>.head {display:none!important;}
+#app .ffApprovalScreen {
+  --approval-edge:#e78225;
+  --approval-gold:#ffba29;
+  --approval-panel:radial-gradient(ellipse at 90% 105%,#79360580,transparent 62%),linear-gradient(150deg,#211006,#040404 73%);
+  --approval-shadow:inset 0 0 .58rem #ff8b553b,0 0 .35rem #ff8d224f;
+  display:grid;gap:clamp(.32rem,1.35vw,.7rem);min-width:0;max-width:860px;margin:0 auto;
+  padding:0 clamp(3px,1.4vw,.65rem) .7rem;color:white;
+}
+#app .ffApprovalScreen :is(.ffApprovalTitle,.ffApprovalPanel,.ffApprovalHelp,.ffApprovalEmpty) {
+  min-width:0;border:1px solid var(--approval-edge);border-radius:clamp(.75rem,3vw,1.35rem);
+  background:var(--approval-panel);box-shadow:var(--approval-shadow);
+}
+#app .ffApprovalTitle {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.55rem;
+  padding:.42rem .73rem;background:linear-gradient(166deg,transparent 57%,#ff9d252f 72%,transparent 75%),var(--approval-panel);
+}
+#app .ffApprovalTitle h1 {margin:0;color:#fff;font-size:clamp(24px,5.75vw,37px);font-weight:850;line-height:1.04;}
+#app .ffApprovalTitle em {font-style:normal;color:#ff851b;}
+#app .ffApprovalScreen svg,.ffApprovalDialog svg {width:1.28em;height:1.28em;flex:none;color:#ffba29;filter:drop-shadow(0 0 .18em #ff94104f);}
+#app .ffApprovalTitle svg {width:clamp(28px,8vw,56px);height:auto;}
+html body #app .app main.wrap .ffApprovalScreen .ffApprovalControls {
+  margin:0;padding:clamp(.46rem,1.8vw,.9rem);background:var(--approval-panel)!important;
+  border:1px solid var(--approval-edge)!important;box-shadow:var(--approval-shadow)!important;
+}
+#app .ffApprovalScreen .ffApprovalControls .two {grid-template-columns:repeat(2,minmax(0,1fr));gap:.38rem clamp(.35rem,2vw,1rem);}
+#app .ffApprovalScreen .ffApprovalControls :is(label,.ffApprovalDateControl)>span {
+  display:flex;align-items:center;gap:.28em;color:#fff;font-weight:740;
+  font-size:clamp(.72rem,2.45vw,.94rem);
+}
+html body #app .app main.wrap .ffApprovalScreen .ffApprovalControls :is(select,input,button) {
+  width:100%;min-width:0;min-height:clamp(32px,7vw,46px)!important;margin:.27rem 0 0!important;
+  padding:.27em .55em!important;border:1px solid #ffad56!important;border-radius:.65rem!important;
+  background:linear-gradient(#211207,#070707)!important;color:#fff!important;
+  box-shadow:inset 0 0 .45em #fc90264b!important;font-size:clamp(.69rem,2.45vw,.95rem)!important;
+}
+#app .ffApprovalScreen #ffApprovalDates {display:flex;align-items:center;justify-content:space-between;text-align:left;gap:.25rem;}
+#app .ffApprovalAdmin {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.24rem,1.7vw,.56rem);}
+#app .ffApprovalAdmin:has(>button:only-child) {grid-template-columns:1fr;}
+#app .ffApprovalQuick,.ffApprovalDialog .ffApprovalQuick {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(2px,1vw,.5rem);}
+html body #app .app main.wrap .ffApprovalScreen :is(.ffApprovalAdmin,.ffApprovalQuick) button,
+.ffApprovalDialog .ffApprovalQuick button {
+  display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:.3em;min-width:0;min-height:clamp(57px,14vw,91px)!important;
+  margin:0!important;padding:.3em .16em!important;border:1px solid #f1a355!important;
+  border-radius:clamp(.67rem,2.4vw,1.25rem)!important;
+  background:linear-gradient(148deg,#59361b,#060504 55%,#41200c)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:inset 0 0 .7em #ff922e94,0 0 .35em #ff7e204f!important;
+  font-size:clamp(.6rem,2.2vw,.88rem)!important;line-height:1.14;font-weight:750;white-space:normal;overflow-wrap:normal;
+}
+#app .ffApprovalAdmin button svg,.ffApprovalQuick button svg {width:2.12em;height:2.12em;}
+#app .ffApprovalAdmin button span {text-transform:uppercase;}
+html body #app .app main.wrap .ffApprovalScreen #ffApprovalMetrics {
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;margin:0;gap:clamp(.25rem,1.4vw,.55rem);
+}
+#app .ffApprovalScreen #ffApprovalMetrics>.ffRefMetric {min-height:clamp(68px,17vw,115px);font-size:clamp(.67rem,2.35vw,.95rem);cursor:pointer;}
+#app .ffApprovalScreen #ffApprovalMetrics>.ffRefMetric strong {font-size:1.55em;}
+#app .ffApprovalScreen #ffApprovalMetrics>.ffRefMetric[aria-pressed="true"] {outline:1px solid #fff2a4;outline-offset:-3px;}
+#app .ffApprovalScreen :is(.ffApprovalPanel,.ffApprovalHelp) {padding:.38rem;}
+#app .ffApprovalPanel header,.ffApprovalDialog header {display:flex;justify-content:space-between;align-items:center;gap:.34rem;margin:0 0 .35rem;}
+#app .ffApprovalPanel h2,.ffApprovalDialog h2 {display:flex;align-items:center;gap:.35em;margin:0;font-size:clamp(.82rem,2.85vw,1.23rem);}
+html body #app .app main.wrap .ffApprovalScreen .ffApprovalPanel header button {
+  min-height:0!important;margin:0!important;padding:.32em .65em!important;border:1px solid #d8892b!important;border-radius:99px!important;
+  color:#ffbf48!important;background:#130800!important;box-shadow:inset 0 0 .42em #f3942780!important;
+  font-size:clamp(.62rem,2.1vw,.85rem)!important;white-space:nowrap;
+}
+html body #app .app main.wrap .ffApprovalScreen .ffApprovalRecentRow,.ffApprovalDialog .ffApprovalRecentRow {
+  display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;width:100%;
+  gap:.47rem;text-align:left;margin:0 0 .3rem!important;padding:.39rem .53rem!important;color:#fff!important;
+  background:linear-gradient(150deg,#291308,#080504)!important;border:1px solid #d97a39!important;border-radius:.65rem!important;
+  box-shadow:inset 0 0 .6rem #ff80132e!important;white-space:normal;font-size:clamp(.68rem,2.3vw,.9rem);
+}
+.ffApprovalRecentRow i {font-size:1.7em;color:#ffbc31;font-style:normal;}
+.ffApprovalRecentRow:has([data-color=green]) i {color:#2de725;}
+.ffApprovalRecentRow small {display:block;color:#ddd;font-size:.85em;overflow-wrap:anywhere;}
+#app .ffApprovalScreen #ffApprovalCount {margin:0;padding:.1em .25em;color:#ff9c34;}
+#app .ffApprovalScreen #ffApprovalList {min-height:0;max-height:none;overflow:visible;padding:0;}
+#app .ffApprovalEmpty {text-align:center;display:grid;justify-items:center;gap:.2rem;padding:.28rem .4rem .65rem;}
+#app .ffApprovalEmpty svg {width:2em;height:2em;}
+#app .ffApprovalHelp {display:flex;align-items:flex-start;gap:.38rem;max-height:none;overflow:visible;}
+#app .ffApprovalHelp ul {margin:0;padding-left:1.25em;font-size:clamp(.66rem,2.2vw,.85rem);line-height:1.25;}
+.ffApprovalDialog {
+  color:#fff;background:#15100b;border:1px solid #ff9e3b;border-radius:1rem;
+  box-shadow:0 0 .9rem #ff913a68;width:min(510px,calc(100vw - 22px));max-height:85dvh;padding:.8rem;
+}
+.ffApprovalDialog::backdrop {background:#000b;}
+.ffApprovalDialog :is(button,input,select,textarea) {color:#fff;background:#1a100b;border:1px solid #d98737;border-radius:.6rem;padding:.5em;}
+.ffApprovalDialog .form :is(label,input,select,textarea) {display:block;width:100%;box-sizing:border-box;}
+.ffApprovalDialog .form label {margin:.4rem 0;}
+.ffApprovalDialog .form [type=submit] {background:#a84e00;}
+
+/* Attendance and SR Tracking share the existing SOA gloss and app chrome. */
+#app .ffDutyScreen {
+  display:grid;
+  gap:.65rem;
+  touch-action:pan-y;
+  overscroll-behavior:contain;
+  color:#fff;
+}
+#app .ffDutyScreen [hidden] {display:none!important}
+#app .ffDutyScreen :is(.ffDutyHeading,.ffAttendanceIdentity,.ffAttendanceToday,.ffRefAttendance,.ffTrackingCard,.ffRefTrackRoster,#ffDutyMap) {
+  border:1px solid #ff8d25;
+  border-radius:1rem;
+  box-shadow:inset 0 0 .58em #e36f2370,0 0 .45em #ff780042;
+  background:linear-gradient(167deg,#251306,#060402 48%,#020202);
+}
+#app .ffDutyScreen :is(.ffDutyHeading,.ffAttendanceIdentity) {margin:0;padding:.6rem .8rem}
+#app .ffDutyHeading {
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+  background:radial-gradient(ellipse at 75% 102%,#ff9f17 0,transparent 37%),linear-gradient(#200d03,#030303)!important;
+}
+#app .ffDutyHeading h1,#app .ffDutyHeading i {margin:0;font-size:clamp(1.32rem,5.5vw,2.45rem);line-height:1.1}
+#app .ffDutyScreen :is(.ffDutyHeading b,.ffDutyHeading i,.ffAttendanceToday h2 b,.ffDutyTodayGrid i) {color:#ff961f}
+#app .ffDutyScreen .ffAttendanceIdentity {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.6rem}
+#app .ffDutyScreen .ffAttendanceIdentity h2 {margin:0;font-size:clamp(.83rem,3.5vw,1.5rem);line-height:1.15}
+#app .ffDutyScreen .ffAttendanceIdentity p,#app .ffDutyScreen .ffAttendanceIdentity time {margin:.2rem 0 0;font-size:clamp(.58rem,2.3vw,.9rem)}
+#app .ffDutyScreen .ffAttendancePortrait {width:clamp(37px,11vw,72px);height:auto;aspect-ratio:1}
+#app .ffDutyScreen :is(.ffAttendanceToday,.ffRefAttendance,.ffTrackingCard) {margin:0;padding:.6rem;min-width:0}
+#app .ffDutyScreen .ffAttendanceToday h2 {margin:0 0 .6rem;font-size:clamp(.84rem,3.35vw,1.38rem)}
+#app .ffDutyTodayGrid {display:grid;grid-template-columns:2.1fr repeat(3,1fr);gap:.3rem}
+#app .ffDutyTodayGrid article {
+  display:grid;align-content:center;justify-items:center;gap:.24em;min-width:0;text-align:center;padding:.45em .15em;
+  border-radius:.7rem;border:1px solid #a15b24;background:linear-gradient(#341a0a,#060302);
+  font-size:clamp(.58rem,2.45vw,1.06rem);
+}
+#app .ffDutyTodayGrid i {font-size:1.75em;font-style:normal;line-height:1}
+#app .ffDutyTodayGrid b {color:#70fb85}
+#app .ffDutyStatusRow {display:flex;align-items:center;justify-content:space-between;gap:.35rem;border-top:1px solid #6d3c1d;padding:.45rem .18rem;font-size:clamp(.68rem,2.7vw,1rem)}
+#app .ffDutyStatusRow:first-of-type {margin-top:.55rem}
+#app .ffDutyStatusRow b {text-align:right;color:#78f386}
+#app .ffDutyScreen #ffDutyStatus:empty {display:none}
+#app .ffDutyTiles {display:grid;gap:.4rem;grid-template-columns:repeat(4,minmax(0,1fr))}
+#app .ffDutyTiles button {display:grid;justify-items:center;align-content:center;min-width:0;min-height:4.15rem;padding:.35rem .1rem;line-height:1.08;font-size:clamp(.63rem,2.55vw,1.07rem);white-space:normal;overflow-wrap:anywhere}
+#app .ffDutyTiles button i {font-style:normal;font-size:1.6em;line-height:1.05;margin-bottom:.18em}
+#app .ffDutyTiles button small {font-size:.8em;margin-top:.2em}
+#app .ffDutyTiles button:disabled {opacity:.67}
+#app .ffDutyScreen .ffHistoryControls {margin:.45rem 0;display:grid;gap:.35rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .ffDutyScreen .ffHistoryControls :is(input,select) {display:block;width:100%;min-width:0;font-size:clamp(.62rem,2.55vw,.95rem);min-height:32px;padding:.2rem}
+#app .ffDutyScreen .ffHistoryControls label {font-size:.75rem;min-width:0}
+#app .ffDutyScreen .ffAttendanceMetrics {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.25rem;margin:.45rem 0 .65rem}
+#app .ffDutyScreen .ffAttendanceMetrics div {display:grid;align-content:center;text-align:center;min-width:0;padding:.4rem .05rem;border-radius:.65rem;font-size:clamp(.57rem,2.3vw,.88rem);background:linear-gradient(var(--ff-gloss-top),var(--ff-gloss-base));border:1px solid var(--ff-gloss-edge);box-shadow:inset 0 0 .48em var(--ff-gloss-edge)}
+#app .ffDutyScreen .ffAttendanceMetrics output {font-size:1.45em;font-weight:800;color:#fff}
+#app .ffDutyScreen .ffAttendanceMetrics [data-tone=green] {--ff-gloss-edge:#36e35b;--ff-gloss-top:#064927}
+#app .ffDutyScreen .ffAttendanceMetrics [data-tone=amber] {--ff-gloss-edge:#ffbd28;--ff-gloss-top:#654500}
+#app .ffDutyScreen .ffAttendanceMetrics [data-tone=red] {--ff-gloss-edge:#ff4859;--ff-gloss-top:#530813}
+#app .ffDutyScreen .ffAttendanceMetrics [data-tone=violet] {--ff-gloss-edge:#e141f5;--ff-gloss-top:#450c5d}
+#app .ffDutyScreen .ffAttendanceMetrics [data-tone=blue] {--ff-gloss-edge:#28bdff;--ff-gloss-top:#092e58}
+#app .ffDutyHistoryDetails {margin-top:.6rem}
+#app .ffTrackingIntro {margin:.1rem 0 .5rem;color:white;font-size:clamp(.67rem,2.8vw,.95rem)}
+#app .ffTrackingScreen .ffRefTrackingFields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 2rem;gap:.3rem;align-items:end;margin:.5rem 0;padding:0;background:none;border:0;box-shadow:none}
+#app .ffTrackingScreen .ffRefTrackingFields label {display:grid;gap:.2rem;min-width:0;font-size:clamp(.56rem,2.6vw,.9rem)}
+#app .ffTrackingScreen .ffRefTrackingFields :is(select,input) {font-size:clamp(.54rem,2.35vw,.95rem);width:100%;min-width:0;min-height:32px;padding:.24rem}
+#app .ffTrackingScreen .ffRefTrackingFields button {padding:.25rem 0;min-height:32px}
+#app .ffTrackingScreen #ffTrackSummary {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem;margin:.55rem 0}
+#app .ffTrackingScreen #ffTrackSummary .ffRefMetric {font-size:clamp(.49rem,2.05vw,.92rem);min-height:5.7em;line-height:1.05;white-space:normal}
+#app .ffTrackingScreen #ffTrackSummary .ffRefMetric strong {font-size:1.6em}
+#app [data-color=cyan] {--ff-gloss-edge:#24eaff;--ff-gloss-top:#014453;--ff-gloss-base:#031318}
+#app .ffTrackingSplit {display:grid;grid-template-columns:1fr 1fr;gap:.4rem;align-items:stretch}
+#app .ffTrackingScreen #ffDutyMap {height:clamp(220px,57vw,410px);z-index:0;touch-action:none;overflow:hidden}
+#app .ffTrackingScreen .ffRefTrackRoster {min-width:0;padding:.3rem;margin:0;overflow:auto}
+#app .ffTrackRosterHead {display:flex;gap:.25rem;align-items:center;justify-content:space-between}
+#app .ffTrackRosterHead h2 {font-size:clamp(.55rem,2.25vw,1rem);margin:.25rem 0}
+#app .ffTrackRosterHead button {font-size:clamp(.49rem,1.85vw,.85rem);padding:.23rem;white-space:nowrap}
+#app #ffTrackRoster {display:grid;gap:.3rem;margin-top:.35rem;max-height:clamp(190px,51vw,375px);overflow:auto;padding:.15rem}
+#app #ffTrackRoster .ffTrackPerson {display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;text-align:left;gap:.25rem;padding:.32rem .2rem;min-width:0;min-height:2rem;font-size:clamp(.53rem,2.1vw,.9rem);line-height:1.15;white-space:normal;overflow-wrap:anywhere}
+#app .ffTrackPerson small {display:block;font-size:.82em;font-weight:normal}
+#app .ffTrackPerson .ffTrackingPortrait {width:clamp(21px,6vw,42px);height:auto;aspect-ratio:1}
+#app .ffTrackPerson .ffTrackingStatus {white-space:normal;text-align:center;font-size:.82em}
+#app .ffTrackingScreen .ffTrackingPrimary {grid-template-columns:repeat(5,minmax(0,1fr));margin-top:.55rem}
+#app .ffTrackingScreen .ffTrackingSecondary {grid-template-columns:repeat(6,minmax(0,1fr));margin-top:.55rem}
+#app .ffTrackingScreen .ffDutyTiles button {min-height:3.65rem;font-size:clamp(.52rem,2.1vw,.95rem)}
+#app .ffTrackingPin {display:grid;place-items:center;width:32px;height:32px;color:white;background:var(--ff-gloss-edge,#ffa72e);border-radius:50% 50% 50% 12%;transform:rotate(-45deg);box-shadow:0 1px 4px #0008;border:1px solid white}
+#app .ffTrackingPin>span {display:grid;place-items:center;transform:rotate(45deg);width:24px;height:24px;overflow:hidden;border-radius:50%;background:#251605}
+#app .ffTrackingPin img {width:100%;height:100%;object-fit:cover}
+#app .ffTrackingScreen .ffMapActions {margin-top:.55rem}
+#app .ffDutyScreen :is(button,select,input) {touch-action:manipulation}
+#app .ffTrackExport {display:flex;gap:.5rem}
+html:has(.ffDutyScreen),body:has(.ffDutyScreen),#app:has(.ffDutyScreen) {touch-action:pan-y;overscroll-behavior:none}
+html body #app .app main.wrap:has(.ffDutyScreen) {touch-action:pan-y;overscroll-behavior:contain}
+html body #app .ffDutyScreen .ffHistoryControls {position:static;z-index:auto}
+#app .ffAttendanceTeamCards:not(:empty) {grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;max-height:15rem;overflow:auto;padding:.25rem}
+#app .ffAttendanceTeamCards button {display:grid;grid-template-columns:auto minmax(0,1fr);text-align:left;align-items:center;gap:.15rem .4rem;padding:.35rem;font-size:.74rem;white-space:normal}
+#app .ffAttendanceTeamCards small {grid-column:2}
+#app .ffAttendanceTeamCards .ffTrackingPortrait {grid-row:span 2;width:30px;height:30px}
+html body #app .app main.wrap .ffTrackingScreen #ffDutyMap {height:clamp(200px,49vw,410px)!important;margin:0!important}
+#app .ffDutyMapPopup {display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:.45rem}
+#app .ffDutyMapPopup .ffDutyMapAvatar {display:grid;place-items:center;width:30px;height:30px;overflow:hidden;border-radius:50%;background:#fff0da}
+#app .ffDutyMapPopup .ffDutyMapAvatar img {width:100%;height:100%;object-fit:cover}
+
+
+/* Compact approval header and review workspace, November 2026 */
+#app .ffApprovalScreen .ffApprovalTitle{display:flex;align-items:center;gap:8px;padding:9px 12px;min-height:54px}
+#app .ffApprovalScreen .ffApprovalTitle>svg{width:26px;height:26px}
+#app .ffApprovalScreen .ffApprovalTitle h1{font-size:clamp(17px,4.2vw,25px);flex:1;min-width:0;white-space:nowrap}
+#app .ffApprovalHeaderTools{display:flex;gap:3px;align-items:center;flex:none}
+#app .ffApprovalHeaderTools button{width:clamp(29px,8vw,42px);height:36px;display:grid;place-items:center;background:#0b0908;color:#ff991c;border:1px solid #e86d18;border-radius:10px;padding:5px;box-shadow:0 0 7px #f70a}
+#app .ffApprovalHeaderTools button svg{width:18px;height:18px}
+#app .ffApprovalScreen .ffApprovalControls{padding:5px 9px;margin:5px 0}
+#app .ffApprovalScreen .ffApprovalControls>.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#app .ffApprovalScreen .ffApprovalControls .two>label:nth-child(3){display:none}
+#app .ffApprovalScreen .ffApprovalControls .two>label:nth-child(2){order:1}
+#app .ffApprovalScreen .ffApprovalControls .two>.ffApprovalDateControl{order:2}
+#app .ffApprovalScreen .ffApprovalControls .two>label:nth-child(1){order:3}
+#app .ffApprovalScreen .ffApprovalControls .two :is(label,.ffApprovalDateControl)>span{display:none}
+html body #app .app main.wrap .ffApprovalScreen .ffApprovalControls :is(select,input,button){height:37px!important;min-height:37px!important;padding:4px 6px!important;font-size:12px!important;max-width:100%;min-width:0}
+#app .ffApprovalScreen .ffApprovalAdmin{display:block;margin:6px 0}
+#app .ffApprovalScreen .ffApprovalAdmin #ffApprovalReward{width:100%;min-height:46px;background:linear-gradient(120deg,#ff6900,#ff9d13);color:white;font-size:16px;font-weight:850;border-radius:12px}
+#app .ffApprovalScreen #ffApprovalRecent{max-height:320px;overflow:auto;min-height:150px}
+.ffApprovalDialog .ffApprovalMenu{display:grid;gap:10px;padding:12px 0}
+.ffApprovalDialog .ffApprovalMenu button{min-height:48px;text-align:left}
+@media(max-width:390px){#app .ffApprovalScreen .ffApprovalTitle{padding:7px 5px;gap:4px}#app .ffApprovalScreen .ffApprovalTitle h1{font-size:16px}#app .ffApprovalHeaderTools button{width:29px;height:31px}#app .ffApprovalScreen .ffApprovalTitle>svg{width:20px}}
+
+
+/* Reward and Penalty form: matching approval visual language */
+.ffApprovalDialog:has(.ffRewardForm){width:min(96vw,780px);max-height:85dvh;overflow:auto;background:#0a0807;border:1px solid #f18421;box-shadow:0 0 20px #ff780044;color:#fff}
+.ffApprovalDialog .ffRewardForm{display:grid;gap:10px}
+.ffApprovalDialog .ffRewardSection{border:1px solid #b65c1e;border-radius:13px;padding:10px;background:linear-gradient(160deg,#190e08,#080808)}
+.ffApprovalDialog .ffRewardSection h3{font-size:15px;color:#ff8a1a;margin:0 0 10px;border-bottom:1px solid #844015;padding-bottom:5px}
+.ffApprovalDialog .ffRewardTypes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ffApprovalDialog .ffRewardTypes label{border:1px solid #f18421;border-radius:12px;padding:12px 7px;background:#160d08;font-weight:700}
+.ffApprovalDialog .ffRewardProof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ffApprovalDialog .ffRewardProof label,.ffApprovalDialog .ffRewardProof button{font-size:12px;border:1px solid #ed811b;border-radius:9px;padding:9px 3px;text-align:center;background:#130d09;color:white;cursor:pointer}
+.ffApprovalDialog .ffRewardProof input{position:absolute;width:1px;height:1px;opacity:0}
+.ffApprovalDialog .ffRewardWorkflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.ffApprovalDialog .ffRewardWorkflow span{border:1px solid #b65c1e;border-radius:8px;padding:12px 4px;text-align:center;font-size:11px}
+.ffApprovalDialog .ffRewardButtons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.ffApprovalDialog .ffRewardProof{grid-template-columns:repeat(2,minmax(0,1fr))}.ffApprovalDialog .ffRewardButtons button{font-size:12px;padding:8px 3px}}
+
+
+/* Read-only audit trail for income approval decisions */
+.ffApprovalDialog .ffApprovalAudit{margin:12px 0;border-top:1px solid #d46b1e;padding-top:10px}
+.ffApprovalDialog .ffApprovalAudit h3{color:#ff8d1b;font-size:15px;margin:0 0 8px}
+.ffApprovalDialog .ffApprovalAudit article{background:#130d09;border:1px solid #824014;border-radius:9px;margin:6px 0;padding:9px;color:#fff}
+.ffApprovalDialog .ffApprovalAudit article small{display:block;opacity:.8;margin-top:4px}
+.ffApprovalDialog .ffApprovalAudit article p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+
+
+/* Approval Inbox: reference layout, November 2026 */
+.ffApprovalScreen .ffApprovalAdmin{margin:12px 0 10px}
+.ffApprovalScreen #ffApprovalReward{position:relative;width:100%;min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:linear-gradient(180deg,#562700 0%,#1b0b02 72%,#0b0603 100%);border:2px solid #ff8b0b;border-radius:20px;color:#fff;box-shadow:0 0 11px #ff7c00, inset 0 0 16px #ff820075;text-shadow:0 1px 2px #000;font-weight:800}
+.ffApprovalScreen #ffApprovalReward>svg{position:absolute;left:25%;top:13px;width:35px;height:35px;color:#ff9b12}
+.ffApprovalScreen #ffApprovalReward>span{font-size:clamp(22px,5vw,30px)}
+.ffApprovalScreen #ffApprovalReward>small{font-size:11px;font-weight:500;color:#e9d3bf}
+.ffApprovalScreen #ffApprovalReward>b{position:absolute;right:15px;top:19px;font-size:44px}
+.ffApprovalScreen .ffOfficialQuick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+.ffApprovalScreen .ffOfficialQuick button{min-width:0;min-height:103px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px 3px;background:linear-gradient(145deg,#291307,#070605);border:1px solid #ff8210;border-radius:17px;box-shadow:inset 0 0 8px #ff7a004a,0 0 6px #ff7a0055;color:#fff;font-size:12px;font-weight:700;text-align:center}
+.ffApprovalScreen .ffOfficialQuick svg{height:30px;width:30px;color:#ffa312}
+.ffApprovalScreen .ffApprovalPanel:has(.ffApprovalQuick){display:none}
+.ffApprovalScreen .ffApprovalControls{display:none}
+.ffApprovalScreen .ffApprovalTitle{min-height:62px}
+.ffApprovalScreen .ffApprovalTitle>svg{width:32px;height:32px}
+.ffApprovalScreen .ffApprovalTitle h1{font-size:clamp(19px,4.5vw,27px)}
+.ffApprovalScreen .ffApprovalTitle .ffApprovalHeaderTools{margin-left:auto}
+.ffApprovalScreen .ffRefReportKpis{margin:10px 0}
+.ffApprovalDialog.ffOfficialDialog{width:min(95vw,920px);max-height:88dvh;overflow-y:auto;padding:13px;background:linear-gradient(155deg,#1c0c04,#030303 50%,#170903);border:2px solid #ff850c;border-radius:24px;box-shadow:0 0 22px #ff8000aa,inset 0 0 12px #ff8a0055;color:#fff}
+.ffOfficialDialog>header{border-bottom:1px solid #e77b18;padding-bottom:10px}
+.ffOfficialDialog>header h2{font-size:24px;color:#fff}
+.ffOfficialDialog .ffOfficialIntro{font-size:12px;margin:4px 0 12px;color:#fff}
+.ffOfficialDialog .ffOfficialTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0}
+.ffOfficialDialog .ffOfficialTabs button{min-width:0;min-height:95px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:7px 3px;border:1px solid #ff8b0d;border-radius:14px;background:linear-gradient(160deg,#291305,#080706);color:#fff;font-size:12px;font-weight:800}
+.ffOfficialDialog .ffOfficialTabs button[aria-pressed=true]{background:linear-gradient(#ffb000,#e75a00);box-shadow:0 0 13px #ff8d00;color:#fff}
+.ffOfficialDialog .ffOfficialTabs button span{font-size:27px;color:#ffae15}
+.ffOfficialDialog .ffOfficialTabs button[aria-pressed=true] span{color:#fff}
+.ffOfficialDialog .ffOfficialForm{display:grid;gap:10px}
+.ffOfficialDialog .ffOfficialForm h3{font-size:16px;color:#fff;margin:8px 0 0;padding:7px 13px;border:1px solid #b75d11;border-radius:15px;background:linear-gradient(90deg,#42210c,#0c0806)}
+.ffOfficialDialog .ffOfficialForm label{color:#fff;font-size:13px;font-weight:700}
+.ffOfficialDialog .ffOfficialForm input:not([type=file]),.ffOfficialDialog .ffOfficialForm select,.ffOfficialDialog .ffOfficialForm textarea{background:#120d0a;color:#fff;border:1px solid #ff8511;border-radius:13px;min-height:42px;box-shadow:inset 0 0 7px #ff7c0040}
+.ffOfficialDialog .ffOfficialForm textarea{min-height:85px}
+.ffOfficialDialog .ffOfficialDrop{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90px;border:2px dashed #ff8b0d;border-radius:15px;background:#160b05;text-align:center}
+.ffOfficialDialog .ffOfficialDrop input{max-width:90%;font-size:11px}
+.ffOfficialDialog .ffOfficialDrop small{font-size:10px;color:#ddd}
+.ffOfficialDialog .ffOfficialActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:7px}
+.ffOfficialDialog .ffOfficialActions button{min-height:48px;border-radius:13px;border:1px solid #ff8b0d;font-size:13px;font-weight:800}
+.ffOfficialDialog .ffOfficialActions button[type=submit]{background:linear-gradient(#ffad00,#ff6500);color:#fff}
+@media(max-width:600px){.ffOfficialDialog .ffOfficialTabs{grid-template-columns:repeat(3,minmax(0,1fr))}.ffOfficialDialog .ffOfficialTabs button{min-height:76px;font-size:11px}.ffApprovalScreen #ffApprovalReward>svg{left:10%}.ffApprovalScreen .ffOfficialQuick button{font-size:10px;min-height:86px}.ffApprovalScreen .ffOfficialQuick svg{height:24px;width:24px}}
+
+
+/* Reference-accurate approval layout: override legacy filter/quick-action rules */
+.ffApprovalScreen>.ffApprovalControls{display:none!important}
+.ffApprovalScreen>.ffApprovalAdmin{margin:10px 0 12px!important}
+.ffApprovalScreen #ffApprovalReward{min-height:98px!important;border:2px solid #ff9a0b!important;border-radius:22px!important;background:linear-gradient(180deg,#5b2905 0%,#ed7108 50%,#a64100 100%)!important;box-shadow:0 0 0 2px #572006,0 0 16px 2px #ff8b00,inset 0 3px 9px #ffc35b9c,inset 0 -8px 18px #5d1a00!important}
+.ffApprovalScreen #ffApprovalReward>span{font-size:clamp(24px,5.3vw,31px)!important;line-height:1.1!important;text-transform:none!important}
+.ffApprovalScreen #ffApprovalReward>small{font-size:clamp(9px,2.4vw,12px)!important;color:#fff!important;text-align:center;max-width:88%}
+.ffApprovalScreen #ffApprovalReward>svg{width:40px!important;height:40px!important;left:23%!important;top:14px!important;color:#ffc328!important}
+.ffApprovalScreen>.ffOfficialQuick{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;margin:14px 0!important}
+.ffApprovalScreen>.ffOfficialQuick button{min-width:0!important;min-height:110px!important;padding:8px 2px!important;border:2px solid #ff8810!important;border-radius:19px!important;background:linear-gradient(155deg,#3d1b08 0%,#120904 48%,#050505 100%)!important;box-shadow:0 0 8px #ff8600a8,inset 0 0 15px #ff720055!important;color:#fff!important;font-size:clamp(9px,2.3vw,13px)!important;font-weight:800!important;line-height:1.2!important}
+.ffApprovalScreen>.ffOfficialQuick button svg{width:32px!important;height:32px!important;color:#ffab14!important;filter:drop-shadow(0 0 4px #ff8a00)}
+.ffApprovalScreen>.ffApprovalPanel:has(.ffApprovalQuick){display:none!important}
+.ffApprovalScreen>.ffRefReportKpis{margin:14px 0 12px!important;gap:8px!important}
+.ffApprovalScreen>.ffRefReportKpis .ffRefMetric{min-height:125px!important;border-width:2px!important;border-radius:19px!important;box-shadow:0 0 10px currentColor,inset 0 0 17px #0009!important}
+.ffApprovalScreen>.ffRefReportKpis .ffRefMetric i{font-size:29px!important}
+.ffApprovalScreen>.ffRefReportKpis .ffRefMetric strong{font-size:24px!important}
+.ffApprovalScreen>.ffApprovalRequestPanel{padding:12px!important;border:2px solid #ff8612!important;border-radius:21px!important;background:linear-gradient(155deg,#2a1105,#050505 55%,#180b05)!important;box-shadow:0 0 10px #f9731666,inset 0 0 12px #f9731622!important}
+.ffApprovalScreen>.ffApprovalRequestPanel header h2{font-size:clamp(17px,3.5vw,23px)!important;color:#ff941a!important}
+.ffApprovalScreen>.ffApprovalRequestPanel #ffApprovalRecent{min-height:260px;max-height:390px;overflow:auto;scrollbar-width:thin}
+.ffApprovalScreen>.ffApprovalRequestPanel #ffApprovalRecent>*{border:1px solid #ff8a17!important;border-radius:15px!important;background:linear-gradient(125deg,#2b1409,#060606)!important;margin:7px 0!important;min-height:75px!important}
+.ffApprovalScreen>.ffApprovalTitle{margin-bottom:5px!important;border:2px solid #ff8b12!important;border-radius:20px!important;box-shadow:inset 0 0 10px #ff810033,0 0 8px #ff810066!important}
+.ffApprovalScreen>.ffApprovalTitle .ffApprovalHeaderTools button{border:1px solid #ff8c19!important;box-shadow:0 0 6px #ff8b0077!important}
+@media(max-width:420px){.ffApprovalScreen>.ffOfficialQuick{gap:5px!important}.ffApprovalScreen>.ffOfficialQuick button{min-height:91px!important;border-radius:13px!important}.ffApprovalScreen>.ffOfficialQuick button svg{width:26px!important;height:26px!important}.ffApprovalScreen #ffApprovalReward>svg{left:13%!important}.ffApprovalScreen>.ffApprovalRequestPanel #ffApprovalRecent{max-height:330px}}
+
+
+/* Reference request-status tabs: real data, compact mobile cards */
+.ffApprovalScreen .ffApprovalRequestTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}
+.ffApprovalScreen .ffApprovalRequestTabs button{min-width:0;min-height:39px;border:1px solid #ff8710;border-radius:12px;background:linear-gradient(155deg,#311506,#090707);color:#fff;font-size:clamp(9px,2.5vw,13px);font-weight:750;padding:5px 2px;box-shadow:0 0 6px #f9731644}
+.ffApprovalScreen .ffApprovalRequestTabs button[aria-pressed=true]{background:linear-gradient(180deg,#ffb629,#ff6a00);border-color:#ffb42c;color:#fff;box-shadow:0 0 10px #ff8800,inset 0 2px 5px #fff4}
+.ffApprovalScreen .ffApprovalRequestPanel .ffApprovalRecentRow{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto 12px;gap:7px;align-items:center;text-align:left;padding:9px 8px!important}
+.ffApprovalScreen .ffApprovalRequestPanel .ffApprovalRecentRow>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.ffApprovalScreen .ffApprovalRequestPanel .ffApprovalRecentRow>span:nth-child(3){text-align:right}
+.ffApprovalScreen .ffApprovalRequestPanel .ffApprovalRecentRow>i{font-size:23px;color:#ff9a14}
+.ffApprovalScreen .ffApprovalRequestPanel .ffApprovalRecentRow small{font-size:11px}
+
+.ffApprovalDialog .ffRecentActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ffApprovalDialog .ffRecentActions button{flex:1 1 130px;min-height:43px;border-radius:12px;border:1px solid #ff9014;box-shadow:0 0 8px #ff800055;font-weight:700}
+
+
+/* Screenshot fidelity pass — Approval Inbox only, preserve fixed app chrome */
+.ffApprovalScreen{--ff-ember:#ff8a00;--ff-glow:0 0 7px #ff8a00a8,0 0 17px #ff6b0047}
+.ffApprovalScreen>.ffApprovalTitle{min-height:70px!important;padding:9px 12px!important;background:linear-gradient(180deg,#2a1004 0%,#080604 58%,#1b0a04 100%)!important;border:2px solid #ff8b12!important;box-shadow:var(--ff-glow),inset 0 0 13px #ff7b0044!important}
+.ffApprovalScreen>.ffApprovalTitle h1{font-size:clamp(19px,4.2vw,29px)!important;white-space:nowrap!important;letter-spacing:-.4px}
+.ffApprovalScreen>.ffApprovalTitle h1 em{color:#ff8a13!important;font-style:normal}
+.ffApprovalScreen>.ffApprovalTitle .ffApprovalHeaderTools{display:flex;gap:6px;flex-shrink:0}
+.ffApprovalScreen>.ffApprovalTitle .ffApprovalHeaderTools button{width:clamp(37px,9vw,51px)!important;height:clamp(37px,9vw,51px)!important;min-width:0!important;border:1.5px solid #ff8b10!important;border-radius:14px!important;background:linear-gradient(145deg,#231105,#070606)!important;box-shadow:0 0 9px #ff880088,inset 0 0 7px #ff85002e!important;color:#ffa014!important}
+.ffApprovalScreen>.ffApprovalControls{display:none!important}
+.ffApprovalScreen>.ffApprovalAdmin{margin:13px 0 14px!important}
+.ffApprovalScreen #ffApprovalReward{display:grid!important;grid-template-columns:56px minmax(0,1fr) 30px!important;grid-template-rows:auto auto!important;align-content:center!important;column-gap:7px!important;min-height:103px!important;padding:13px 15px!important;text-align:left!important;background:linear-gradient(180deg,#67300b,#b34b04 48%,#9c3c00 78%,#4c1b03)!important;border:2px solid #ffb22a!important;border-radius:22px!important;box-shadow:0 0 10px #ff8500,0 0 19px #ff850088,inset 0 3px 11px #ffc1658a,inset 0 -9px 13px #4d1200!important}
+.ffApprovalScreen #ffApprovalReward>svg{position:static!important;grid-column:1!important;grid-row:1/3!important;justify-self:center!important;align-self:center!important;width:44px!important;height:44px!important;color:#ffb621!important;filter:drop-shadow(0 0 4px #ff9500)}
+.ffApprovalScreen #ffApprovalReward>span{grid-column:2!important;grid-row:1!important;align-self:end!important;font-size:clamp(23px,5vw,31px)!important;line-height:1.05!important;text-align:center!important;text-shadow:0 2px 3px #000!important}
+.ffApprovalScreen #ffApprovalReward>small{grid-column:2!important;grid-row:2!important;align-self:start!important;max-width:100%!important;text-align:center!important;font-size:clamp(9px,2.1vw,12px)!important;line-height:1.25!important;color:#fff!important}
+.ffApprovalScreen #ffApprovalReward>b{position:static!important;grid-column:3!important;grid-row:1/3!important;align-self:center!important;justify-self:center!important;font-size:43px!important;color:#fff!important}
+.ffApprovalScreen>.ffOfficialQuick{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;margin:13px 0 15px!important}
+.ffApprovalScreen>.ffOfficialQuick button{min-height:114px!important;border:2px solid #ff8a12!important;border-radius:17px!important;background:linear-gradient(145deg,#321304,#090605 65%,#160a05)!important;box-shadow:var(--ff-glow),inset 0 0 14px #ff7d0033!important;font-size:clamp(9px,2.3vw,13px)!important;line-height:1.15!important}
+.ffApprovalScreen>.ffOfficialQuick button svg{width:clamp(24px,6vw,36px)!important;height:clamp(24px,6vw,36px)!important;color:#ffad16!important;filter:drop-shadow(0 0 5px #ff880099)}
+.ffApprovalScreen>.ffRefReportKpis{gap:8px!important;margin:12px 0!important}
+.ffApprovalScreen>.ffRefReportKpis .ffRefMetric{min-height:136px!important;border:2px solid currentColor!important;border-radius:18px!important;box-shadow:0 0 12px currentColor,inset 0 0 16px #0009!important}
+.ffApprovalScreen>.ffRefReportKpis .ffRefMetric i{font-size:34px!important}
+.ffApprovalScreen>.ffRefReportKpis .ffRefMetric strong{font-size:clamp(22px,5vw,30px)!important}
+.ffApprovalScreen>.ffApprovalRequestPanel{margin-top:12px!important;min-height:340px!important;border-radius:21px!important;border:2px solid #ff8a14!important;background:linear-gradient(165deg,#2a1207,#080605 58%,#1d0b04)!important;box-shadow:var(--ff-glow),inset 0 0 16px #ff760022!important}
+.ffApprovalScreen>.ffApprovalRequestPanel #ffApprovalRecent{min-height:250px!important;max-height:440px!important}
+.ffApprovalScreen>.ffApprovalRequestPanel .ffApprovalRecentRow{min-height:83px!important;border:1.5px solid #ff8c19!important;box-shadow:inset 0 0 9px #ff7a002a!important}
+.ffOfficialDialog .ffOfficialTabs button[aria-pressed=true]{border:2px solid #ffcf47!important;box-shadow:0 0 13px #ff8a00,inset 0 0 9px #ffe08288!important}
+.ffOfficialDialog .ffOfficialForm h3{border:1.5px solid #ff8b14!important;box-shadow:inset 0 0 7px #ff87003d!important}
+@media(max-width:420px){.ffApprovalScreen>.ffApprovalTitle{padding:8px!important}.ffApprovalScreen>.ffApprovalTitle h1{font-size:19px!important}.ffApprovalScreen>.ffApprovalTitle .ffApprovalHeaderTools{gap:4px}.ffApprovalScreen #ffApprovalReward{grid-template-columns:43px minmax(0,1fr) 19px!important;padding:10px!important}.ffApprovalScreen #ffApprovalReward>svg{width:36px!important;height:36px!important}.ffApprovalScreen #ffApprovalReward>span{font-size:23px!important}.ffApprovalScreen>.ffOfficialQuick{gap:5px!important}.ffApprovalScreen>.ffOfficialQuick button{min-height:93px!important;font-size:9px!important}}
+
+
+/* Inline request preview avoids stacked modal and keeps reference black/orange theme */
+.ffOfficialDialog .ffOfficialPreviewPanel:not([hidden]){display:block;margin:10px 0;padding:12px 14px;border:1.5px solid #ff9316;border-radius:15px;background:linear-gradient(150deg,#291205,#080605);color:#fff;box-shadow:0 0 10px #ff840055,inset 0 0 8px #ff8b002e;overflow-wrap:anywhere}
+.ffOfficialDialog .ffOfficialPreviewPanel h3{margin:0 0 9px;color:#ff9e18}
+.ffOfficialDialog .ffOfficialPreviewPanel p{margin:7px 0;line-height:1.4}
+.ffOfficialDialog .ffOfficialPreviewPanel[hidden]{display:none!important}
+
+.ffOfficialDialog .ffOfficialClearProof:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 14px;margin:7px 0 10px;border:1.5px solid #ff8b12;border-radius:12px;background:linear-gradient(150deg,#291305,#080605);color:#fff;box-shadow:0 0 8px #ff820066;font-weight:700}.ffOfficialDialog .ffOfficialClearProof[hidden]{display:none!important}
