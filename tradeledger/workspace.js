@@ -55,7 +55,7 @@ async function login(event) {
     member = {...row,name:row.code+' '+row.display_name};
     [settings] = await request('/rest/v1/tradeledger_settings?select=*');
     if (!settings) throw Error('Workspace settings are unavailable.');
-    products = await request('/rest/v1/tradeledger_catalog?select=page,slot,serial,category,ms,en,bn,price&order=page,slot');
+    products = await request('/rest/v1/tradeledger_catalog?select=page,slot,serial,category,ms,en,bn,price,pack_size,units_per_carton&order=page,slot');
     const assets = await request('/rest/v1/tradeledger_artwork?select=name,uri');
     artwork=new Map(assets.filter(a=>/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(a.uri)).map(a=>[a.name,a.uri]));
     for(const [name,uri] of artwork) if(/^p[0-9]+$/.test(name)) document.body.style.setProperty('--sheet-'+name,'url('+uri+')');
@@ -66,7 +66,6 @@ async function login(event) {
 }
 function applySettings() {
   document.querySelector('#brand').textContent = settings.brand;
-  document.body.style.background = settings.theme === 'Leaf' ? 'linear-gradient(135deg,#103920,#42833c)' : '';
 }
 const label = page => settings.labels?.[page] || page;
 const productId = p => p.page+'-'+p.slot;
@@ -83,9 +82,28 @@ function catalogue() {
   function draw(updateOptions=true) {
     const term=query.value.trim().toLowerCase();
     const rows=products.filter(p=>p.category===category.value && [p.ms,p.en,p.bn,p.serial].join(' ').toLowerCase().includes(term));
-    if(updateOptions) pick.innerHTML='<option value="">All matching products</option>'+rows.map(p=>'<option value="'+productId(p)+'">'+esc(p.ms+' · '+p.en+' · '+p.bn+' · '+p.serial)+'</option>').join('');
-    grid.innerHTML=rows.filter(p=>!pick.value||productId(p)===pick.value).map(p=>'<article class="card"><button type="button" data-photo="'+productId(p)+'" aria-label="Enlarge '+esc(p.en)+'">'+picture(p)+'</button><small>'+p.serial+'</small><h3>'+esc(p.ms)+'</h3><p>'+esc(p.en)+'</p><p lang="bn">'+esc(p.bn)+'</p><p>Price <strong>'+esc(p.price??'')+'</strong></p></article>').join('')||'<p class="panel">No matching products.</p>';
+    if(updateOptions) pick.innerHTML='<option value="">All matching products</option>'+rows.map(p=>'<option value="'+productId(p)+'">'+esc([p.ms,p.en,p.bn,p.pack_size,p.serial].filter(Boolean).join(' · '))+'</option>').join('');
+    grid.innerHTML=rows.filter(p=>!pick.value||productId(p)===pick.value).map(p=>'<article class="card"><button type="button" data-photo="'+productId(p)+'" aria-label="Enlarge '+esc(p.en)+'">'+picture(p)+'</button><small>'+esc(p.serial)+'</small><h3>'+esc(p.ms)+'</h3>'+(p.ms?'<p>'+esc(p.en)+'</p>':'')+'<p lang="bn">'+esc(p.bn)+'</p><p>Price <strong>'+esc(p.price??'')+'</strong></p>'+packDetails(p)+priceEditor(p)+'</article>').join('')||'<p class="panel">No matching products.</p>';
   }
+  function packDetails(p) {
+    const details=[p.pack_size,p.units_per_carton==null?'':p.units_per_carton+' pcs / carton'].filter(Boolean);
+    return details.length ? '<p>'+esc(details.join(' · '))+'</p>' : '';
+  }
+  function priceEditor(p) {
+    if (!member.can_manage_settings) return '';
+    return '<form data-price="'+productId(p)+'"><label>Price<input type="number" min="0" step="0.01" name="price" value="'+esc(p.price??'')+'"></label><button>Save price</button></form>';
+  }
+  grid.onsubmit=async event=>{
+    event.preventDefault();
+    const form=event.target, product=products.find(p=>productId(p)===form.dataset.price);
+    if(!product || !member?.can_manage_settings)return;
+    const value=form.elements.price.value;
+    const button=form.querySelector('button');button.disabled=true;
+    try {
+      product.price=await request('/rest/v1/rpc/tradeledger_set_price','POST',{catalog_page:product.page,catalog_slot:product.slot,new_price:value===''?null:Number(value)});
+      draw(false);message('Price saved.');
+    } catch(error){message(error.message);} finally{button.disabled=false;}
+  };
   query.oninput=category.onchange=()=>draw(); pick.onchange=()=>draw(false); draw();
   grid.onclick=e=>{const button=e.target.closest('[data-photo]');if(!button)return;
     const p=products.find(x=>productId(x)===button.dataset.photo), dialog=document.querySelector('#photo');
@@ -114,7 +132,7 @@ async function navigate(page) {
     if(page==='Reports') {
       content.insertAdjacentHTML('beforeend','<section class="panel"><h3>Latest 100 orders</h3><p>Orders: '+rows.length+'</p><p>Units: '+rows.reduce((n,r)=>n+r.quantity,0)+'</p></section>');return;
     }
-    const inputs=chat?'<label>Message<textarea required name="body" maxlength="2000"></textarea></label>':'<label>Product<select name="product">'+products.map(p=>'<option value="'+productId(p)+'">'+esc(p.ms+' · '+p.en+' · '+p.serial)+'</option>').join('')+'</select></label><label>Outlet<input name="outlet" maxlength="100"></label><label>Order total (optional)<input name="total" type="number" min="0" step="0.01"></label><label>Quantity<input required type="number" name="quantity" min="1" max="2147483647" value="1"></label>';
+    const inputs=chat?'<label>Message<textarea required name="body" maxlength="2000"></textarea></label>':'<label>Product<select name="product">'+products.map(p=>'<option value="'+productId(p)+'">'+esc([p.ms,p.en,p.pack_size,p.serial].filter(Boolean).join(' · '))+'</option>').join('')+'</select></label><label>Outlet<input name="outlet" maxlength="100"></label><label>Order total (optional)<input name="total" type="number" min="0" step="0.01"></label><label>Quantity<input required type="number" name="quantity" min="1" max="2147483647" value="1"></label>';
     content.insertAdjacentHTML('beforeend','<form>'+inputs+'<button>'+(chat?'Send':'Create order')+'</button></form><section class="panel"><h3>'+(chat?'Messages':'Recent orders')+'</h3><ul>'+rows.map(r=>'<li>'+esc(chat?r.body:(products.find(p=>productId(p)===r.product_id)?.en||r.product_id)+' × '+r.quantity)+'</li>').join('')+'</ul></section>');
     bindForm(async data=>{await request('/rest/v1/tradeledger_'+(chat?'chat':'orders'),'POST',chat?{body:data.get('body').trim()}:{product_id:data.get('product'),quantity:Number(data.get('quantity')),outlet:data.get('outlet').trim()||null,total:data.get('total')===''?null:Number(data.get('total'))});if(version===pageVersion) await navigate(page);});
   }catch(error){if(version===pageVersion || !token)message(error.message);}
@@ -141,11 +159,10 @@ function settingsScreen() {
     }catch(error){message(error.message);}
   };
   if(!member.can_manage_settings)return;
-  content.insertAdjacentHTML('beforeend','<form><label>Brand subtitle<input name="brand" required maxlength="60" value="'+esc(settings.brand)+'"></label><label>Theme<select name="theme"><option>Forest</option><option>Leaf</option></select></label><label>Tile order (comma-separated)<input required name="order" value="'+esc(settings.tile_order.join(', '))+'"></label>'+screens.map(p=>'<label>'+p+' button label<input name="'+p+'" required maxlength="32" value="'+esc(label(p))+'"></label>').join('')+'<button>Save settings</button></form>');
-  content.querySelector('[name=theme]').value=settings.theme;
+  content.insertAdjacentHTML('beforeend','<form><label>Brand subtitle<input name="brand" required maxlength="60" value="'+esc(settings.brand)+'"></label><label>Tile order (comma-separated)<input required name="order" value="'+esc(settings.tile_order.join(', '))+'"></label>'+screens.map(p=>'<label>'+p+' button label<input name="'+p+'" required maxlength="32" value="'+esc(label(p))+'"></label>').join('')+'<button>Save settings</button></form>');
   bindForm(async d=>{const order=d.get('order').split(',').map(s=>s.trim());
     if(order.length!==screens.length||!screens.every(s=>order.includes(s)))throw Error('Include each screen exactly once.');
-    const values={brand:d.get('brand').trim(),theme:d.get('theme'),tile_order:order,labels:Object.fromEntries(screens.map(p=>[p,d.get(p).trim()]))};
+    const values={brand:d.get('brand').trim(),tile_order:order,labels:Object.fromEntries(screens.map(p=>[p,d.get(p).trim()]))};
     await request('/rest/v1/tradeledger_settings?id=eq.true','PATCH',values);settings={...settings,...values};applySettings();await navigate('Settings');message('Settings saved.');});
 }
 document.querySelector('#photo button').onclick=()=>document.querySelector('#photo').close();
