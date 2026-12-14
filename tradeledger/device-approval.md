@@ -6,4 +6,4 @@ The project owner reviews pending requests in the dedicated Supabase dashboard, 
 
 This flow requires Supabase Anonymous Sign-Ins to be enabled by an authorized project administrator. Keep Auth signup rate limits in place. Use HTTPS and isolated TradeLedger browser storage in production. The client needs the dedicated project's origin and publishable key in deployment.json. Never use a service-role key in the browser.
 
-The dashboard leaves Today Sales empty until actual collection events are available. Catalogue amounts are selling prices. Order-time cost, multi-line outlet orders, delivery receipts, dues and previous chat history require verification before a production replacement.
+The financial schema in 002_finance.sql adds order-time selling prices and private sourcing-cost snapshots, multi-line outlet orders, delivery receipts, dues and expenses. Today Sales sums amounts actually collected on the local business date. The catalogue displays selling prices. Previous order and chat history must be reconciled privately before replacing an existing installation.

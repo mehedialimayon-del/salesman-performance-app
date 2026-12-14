@@ -159,15 +159,18 @@ async function navigate(page) {
   if(page==='Catalogue') return catalogue();
   if(page==='Settings') return settingsScreen();
   try {
-    const chat=page==='Chat';
-    const rows=await request('/rest/v1/tradeledger_'+(chat?'chat':'orders')+'?select=*&order=created_at.desc&limit=100');
+    if(page==='Orders'||page==='Reports'){await financeScreen(page,version);return;}
+    const rows=await request('/rest/v1/tradeledger_chat?select=body,created_at&order=created_at.desc&limit=100');
     if(version!==pageVersion)return;
-    if(page==='Reports') {
-      content.insertAdjacentHTML('beforeend','<section class="panel"><h3>Latest 100 orders</h3><p>Orders: '+rows.length+'</p><p>Units: '+rows.reduce((n,r)=>n+r.quantity,0)+'</p></section>');return;
+    content.insertAdjacentHTML('beforeend','<form><label>Message<textarea required name="body" maxlength="2000"></textarea></label><button>Send</button></form><section class="panel"><h3>Messages</h3><button type="button" id="refresh-chat">Refresh messages</button><ul>'+rows.map(r=>'<li>'+esc(r.body)+'</li>').join('')+'</ul></section>');
+    async function refreshChat(){
+      const messages=await request('/rest/v1/tradeledger_chat?select=body,created_at&order=created_at.desc&limit=100');
+      if(version===pageVersion)content.querySelector('.panel ul').innerHTML=messages.map(r=>'<li>'+esc(r.body)+'</li>').join('');
     }
-    const inputs=chat?'<label>Message<textarea required name="body" maxlength="2000"></textarea></label>':'<label>Product<select name="product">'+products.map(p=>'<option value="'+productId(p)+'">'+esc([p.ms,p.en,p.pack_size,p.serial].filter(Boolean).join(' · '))+'</option>').join('')+'</select></label><label>Outlet<input name="outlet" maxlength="100"></label><label>Order total (optional)<input name="total" type="number" min="0" step="0.01"></label><label>Quantity<input required type="number" name="quantity" min="1" max="2147483647" value="1"></label>';
-    content.insertAdjacentHTML('beforeend','<form>'+inputs+'<button>'+(chat?'Send':'Create order')+'</button></form><section class="panel"><h3>'+(chat?'Messages':'Recent orders')+'</h3><ul>'+rows.map(r=>'<li>'+esc(chat?r.body:(products.find(p=>productId(p)===r.product_id)?.en||r.product_id)+' × '+r.quantity)+'</li>').join('')+'</ul></section>');
-    bindForm(async data=>{await request('/rest/v1/tradeledger_'+(chat?'chat':'orders'),'POST',chat?{body:data.get('body').trim()}:{product_id:data.get('product'),quantity:Number(data.get('quantity')),outlet:data.get('outlet').trim()||null,total:data.get('total')===''?null:Number(data.get('total'))});if(version===pageVersion) await navigate(page);});
+    content.querySelector('#refresh-chat').onclick=()=>refreshChat().catch(e=>message(e.message));
+    async function poll(){if(version!==pageVersion)return;try{if(!document.hidden)await refreshChat();}catch{}if(version===pageVersion)setTimeout(poll,10000);}
+    setTimeout(poll,10000);
+    bindForm(async data=>{await request('/rest/v1/tradeledger_chat','POST',{body:data.get('body').trim()});if(version===pageVersion)await navigate(page);});
   }catch(error){if(version===pageVersion || !token)message(error.message);}
 }
 function bindForm(save) {
@@ -197,6 +200,7 @@ function settingsScreen() {
     if(order.length!==screens.length||!screens.every(s=>order.includes(s)))throw Error('Include each screen exactly once.');
     const values={brand:d.get('brand').trim(),tile_order:order,labels:Object.fromEntries(screens.map(p=>[p,d.get(p).trim()]))};
     await request('/rest/v1/tradeledger_settings?id=eq.true','PATCH',values);settings={...settings,...values};applySettings();await navigate('Settings');message('Settings saved.');});
+  sourcingSettings(content);
 }
 document.querySelector('#photo button').onclick=()=>document.querySelector('#photo').close();
 reset();
