@@ -32,7 +32,33 @@ function reset() {
   document.querySelector('#photo').close(); content.innerHTML = loginMarkup;
   content.querySelector('form').onsubmit = login;
 }
+// GoTrue refresh tokens rotate. Serialize refreshes between tabs on this origin.
+function deviceKey() { return 'tradeledger.device.'+new URL(api).hostname; }
+async function deviceSession(allowNew=false) {
+  if(!navigator.locks) throw Error('Use a secure browser that supports device sessions.');
+  const key=deviceKey();
+  return navigator.locks.request(key,async()=>{
+    const existing=JSON.parse(localStorage.getItem(key)||'null');
+    if(existing && existing.expires_at*1000>Date.now()+45000) return existing;
+    if(!existing && !allowNew) throw Error('Open the member selector to continue.');
+    const path=existing?'/auth/v1/token?grant_type=refresh_token':'/auth/v1/signup';
+    const response=await fetch(api+path,{method:'POST',cache:'no-store',headers:{apikey:publishableKey,'Content-Type':'application/json'},
+      body:JSON.stringify(existing?{refresh_token:existing.refresh_token}:{data:{}})});
+    if(!response.ok) {
+      if(existing && [400,401].includes(response.status)) localStorage.removeItem(key);
+      throw Error(existing?'Device session unavailable. Reopen the member selector.':'Device sign-in is unavailable on this project.');
+    }
+    const session=await response.json();
+    if(!session.access_token||!session.refresh_token||!session.expires_in||session.user?.is_anonymous!==true) throw Error('Device sign-in unavailable.');
+    const saved={access_token:session.access_token,refresh_token:session.refresh_token,expires_at:Math.floor(Date.now()/1000)+session.expires_in};
+    localStorage.setItem(key,JSON.stringify(saved));return saved;
+  });
+}
 async function request(path, method='GET', data) {
+  const generation=pageVersion;
+  const session=await deviceSession();
+  if(generation!==pageVersion)throw Error('Screen changed.');
+  token=session.access_token;
   const activeToken = token;
   const response = await fetch(api + path, {method, cache:'no-store',
     headers:{apikey:publishableKey, ...(activeToken ? {Authorization:'Bearer '+activeToken} : {}),
@@ -48,8 +74,15 @@ async function login(event) {
   const data = new FormData(form); form.querySelector('button').disabled = true; message('');
   try {
     await loadConfig();
-    const session = await request('/auth/v1/token?grant_type=password','POST',{email:data.get('email'),password:data.get('password')});
-    token = session.access_token;
+    const selected=data.get('member');
+    const session=await deviceSession(true);token=session.access_token;
+    const [device]=await request('/rest/v1/tradeledger_devices?select=code,status');
+    if(!device) {
+      await request('/rest/v1/tradeledger_devices','POST',{code:selected});
+      throw Error('Device request submitted. Continue after the project owner approves this phone.');
+    }
+    if(device.code!==selected) throw Error('This device is assigned to a different member.');
+    if(device.status!=='approved') throw Error(device.status==='pending'?'Device approval is pending.':'Device access has been revoked.');
     const [row] = await request('/rest/v1/tradeledger_members?select=code,display_name,photo,can_manage_settings');
     if (!row || row.code !== data.get('member')) throw Error('This account is not assigned to the selected member.');
     member = {...row,name:row.code+' '+row.display_name};
@@ -83,7 +116,7 @@ function catalogue() {
     const term=query.value.trim().toLowerCase();
     const rows=products.filter(p=>p.category===category.value && [p.ms,p.en,p.bn,p.serial].join(' ').toLowerCase().includes(term));
     if(updateOptions) pick.innerHTML='<option value="">All matching products</option>'+rows.map(p=>'<option value="'+productId(p)+'">'+esc([p.ms,p.en,p.bn,p.pack_size,p.serial].filter(Boolean).join(' · '))+'</option>').join('');
-    grid.innerHTML=rows.filter(p=>!pick.value||productId(p)===pick.value).map(p=>'<article class="card"><button type="button" data-photo="'+productId(p)+'" aria-label="Enlarge '+esc(p.en)+'">'+picture(p)+'</button><small>'+esc(p.serial)+'</small><h3>'+esc(p.ms)+'</h3>'+(p.ms?'<p>'+esc(p.en)+'</p>':'')+'<p lang="bn">'+esc(p.bn)+'</p><p>Price <strong>'+esc(p.price??'')+'</strong></p>'+packDetails(p)+priceEditor(p)+'</article>').join('')||'<p class="panel">No matching products.</p>';
+    grid.innerHTML=rows.filter(p=>!pick.value||productId(p)===pick.value).map(p=>'<article class="card"><button type="button" data-photo="'+productId(p)+'" aria-label="Enlarge '+esc(p.en)+'">'+picture(p)+'</button><small>'+esc(p.serial)+'</small><h3>'+esc(p.ms)+'</h3>'+(p.ms?'<p>'+esc(p.en)+'</p>':'')+'<p lang="bn">'+esc(p.bn)+'</p><p>Selling price <strong>'+esc(p.price??'')+'</strong></p>'+packDetails(p)+priceEditor(p)+'</article>').join('')||'<p class="panel">No matching products.</p>';
   }
   function packDetails(p) {
     const details=[p.pack_size,p.units_per_carton==null?'':p.units_per_carton+' pcs / carton'].filter(Boolean);
@@ -91,7 +124,7 @@ function catalogue() {
   }
   function priceEditor(p) {
     if (!member.can_manage_settings) return '';
-    return '<form data-price="'+productId(p)+'"><label>Price<input type="number" min="0" step="0.01" name="price" value="'+esc(p.price??'')+'"></label><button>Save price</button></form>';
+    return '<form data-price="'+productId(p)+'"><label>Selling price<input type="number" min="0" step="0.01" name="price" value="'+esc(p.price??'')+'"></label><button>Save selling price</button></form>';
   }
   grid.onsubmit=async event=>{
     event.preventDefault();
@@ -142,8 +175,8 @@ function bindForm(save) {
     try{await save(new FormData(form));}catch(error){message(error.message);}finally{b.disabled=false;}};
 }
 function settingsScreen() {
-  content.insertAdjacentHTML('beforeend','<section class="panel"><p>'+esc(member.name)+'</p><button id="logout">Sign out</button></section>');
-  content.querySelector('#logout').onclick=async()=>{try{await request('/auth/v1/logout','POST');}catch{}finally{reset();message('Signed out on this device.');}};
+  content.insertAdjacentHTML('beforeend','<section class="panel"><p>'+esc(member.name)+'</p><button id="logout">Lock workspace</button></section>');
+  content.querySelector('#logout').onclick=()=>{reset();message('Workspace locked.');};
   content.querySelector('.panel').insertAdjacentHTML('beforeend','<label>Profile photo<input type="file" accept="image/png,image/jpeg,image/webp" id="profile-photo"></label>');
   content.querySelector('#profile-photo').onchange=async e=>{
     const file=e.target.files[0];if(!file)return;
@@ -173,4 +206,14 @@ document.addEventListener('pointerdown', event => {
   if (!button) return;
   button.classList.add('pressed');
   setTimeout(()=>button.classList.remove('pressed'),220);
+});
+
+document.addEventListener('visibilitychange',async()=>{
+  if(document.hidden || !member)return;
+  const selected=member.code;
+  try {
+    const [row]=await request('/rest/v1/tradeledger_devices?select=code,status');
+    if(row?.status==='approved' && row.code===selected)return;
+  }catch{}
+  reset();message('Reopen the member selector to check device approval.');
 });
